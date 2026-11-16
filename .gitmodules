@@ -1,0 +1,3 @@
+[submodule "plugins/creative/src"]
+	path = plugins/creative/src
+	url = https://github.com/scuba-sc/sc-creative.git
