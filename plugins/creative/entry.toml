@@ -5,7 +5,7 @@ commit = "d91d8b7c01a2b71add2121ae3d0704671ab1a06d"
 path = "plugins/creative"
 kind = "native"
 license = "GPL-3.0-only"
-sdk = ">=2.4.1, <2.5"
+sdk = ">=2.5"
 maintainers = ["scuba-sc"]
 review = "first-party"
 reviewed_commit = "d91d8b7c01a2b71add2121ae3d0704671ab1a06d"
