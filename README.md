@@ -2,9 +2,13 @@
 
 The index of plugins for [sc-offline](https://github.com/scuba-sc/sc-offline) and any host built on the [sco-core](https://github.com/scuba-sc/sco-core) SDK.
 
-Each plugin lives in its own repository. This repository pins one reviewed commit of each, records what it is, and will build it against the sco-core development line so a launcher can install exactly that build.
+Each plugin lives in its own repository. This index records one reviewed source commit per plugin and the minimum sco-core line needed to build it. Building from Core source and making those exact builds available through a launcher are planned.
 
 **Status: early.** The layout and the entry format are in place, with one entry (`creative`). Building, the generated index and launcher installs are not done yet; see [Roadmap](#roadmap).
+
+**SDK status:** This index follows the Core SDK **2.5.0** development line (`2.5.0-dev.1`).
+Core's `sdk-v2.5.0-rc.1` candidate target is not published. `sdk-v2.4.0` is the latest published
+SDK and `sdk-v2.4.1-rc.1` is a pre-release; neither is downloaded to validate the index.
 
 ## Layout
 
@@ -35,7 +39,21 @@ reviewed_commit = "<full commit hash>"
 
 `commit` and `reviewed_commit` must match for an entry to be offered to players. `src` must be a submodule checked out at `commit`.
 
-`sdk` is the oldest sco-core line the plugin builds against (`>=MAJOR.MINOR`, or `>=MAJOR.MINOR.PATCH` if it needs a particular patch). Do not add an upper bound.
+`sdk` is the minimum Core source line the plugin can build against (`>=MAJOR.MINOR`, or
+`>=MAJOR.MINOR.PATCH` if it needs a particular patch). For example, `>=2.5` admits 2.5 and
+newer lines; it does not select a release archive or require an exact SDK tag. Do not add an
+upper bound. The entry checker validates the metadata; it does not build the plugin or qualify
+its runtime compatibility.
+
+### Target an older plugin API minor
+
+The catalogue's `sdk` field is separate from the plugin API in `plugin.ini`. A plugin can use
+SDK 2.5 source and still target an older API 1.x host. Scaffold it with the SDK's
+`sco-new-plugin.py --target-api 1.0` (with the normal plugin arguments), or set
+`SCO_PLUGIN_TARGET_API_MINOR` to `0` before expanding `SCO_PLUGIN` in C++. For hand-written
+plugins, make `api = 1.0` in `plugin.ini` agree with the native declaration, when present.
+Use table-size checks for optional newer members, and test on the oldest host you claim to
+support. Lowering the declared minor does not make a newer required service or capability available.
 
 ## Trust
 
